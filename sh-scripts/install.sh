@@ -336,6 +336,30 @@ copy_repo() {
   nixos-enter --root /mnt -c "chown -R $(q .user): $(q .home)"
 }
 
+# NOTE: must be defined above the --run case dispatch, otherwise bash hasn't
+# registered it yet when run() invokes it from the detached subshell.
+apply_user_password() {
+  [[ -f $STATE/userpw-hash ]] || return 0
+  local user hash shadow
+  user=$(q .user)
+  hash=$(<"$STATE/userpw-hash")
+  if [[ $hash != \$6\$* ]]; then
+    echo "stored hash does not look like sha-512" >&2
+    return 1
+  fi
+  if ! printf '%s:%s\n' "$user" "$hash" | nixos-enter --root /mnt -c 'chpasswd -e'; then
+    echo "chpasswd failed" >&2
+    return 1
+  fi
+  shadow=$(awk -F: -v u="$user" '$1==u{print $2}' /mnt/etc/shadow 2>/dev/null)
+  if [[ $shadow != \$6\$* ]]; then
+    echo "verification failed: $user shadow entry is '${shadow:-<empty>}'" >&2
+    return 1
+  fi
+  echo "password set for $user, verified in /mnt/etc/shadow"
+  shred -u "$STATE/userpw-hash" 2>/dev/null || rm -f "$STATE/userpw-hash"
+}
+
 run() {
   echo $$ >"$STATE/runner.pid"
   cd "$REPO" || exit 1
@@ -579,32 +603,6 @@ user_password() {
   else
     a=""; b=""
   fi
-}
-
-# Runs inside --run. Reads the hash file, pipes "<user>:<hash>" into
-# chpasswd -e under nixos-enter. Verifies /mnt/etc/shadow afterwards and
-# shreds the hash on success. Any failure aborts the install step.
-apply_user_password() {
-  [[ -f $STATE/userpw-hash ]] || return 0
-  local user hash shadow
-  user=$(q .user)
-  hash=$(<"$STATE/userpw-hash")
-  if [[ $hash != \$6\$* ]]; then
-    echo "stored hash does not look like sha-512" >&2
-    return 1
-  fi
-  # single-quoted inner cmd: no shell expansion of the hash by nixos-enter.
-  if ! printf '%s:%s\n' "$user" "$hash" | nixos-enter --root /mnt -c 'chpasswd -e'; then
-    echo "chpasswd failed" >&2
-    return 1
-  fi
-  shadow=$(awk -F: -v u="$user" '$1==u{print $2}' /mnt/etc/shadow 2>/dev/null)
-  if [[ $shadow != \$6\$* ]]; then
-    echo "verification failed: $user shadow entry is '${shadow:-<empty>}'" >&2
-    return 1
-  fi
-  echo "password set for $user, verified in /mnt/etc/shadow"
-  shred -u "$STATE/userpw-hash" 2>/dev/null || rm -f "$STATE/userpw-hash"
 }
 
 choose_host() {
