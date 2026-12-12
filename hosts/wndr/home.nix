@@ -7,6 +7,7 @@
     theme = {
       base.enable = true;
       matugen.enable = true;
+      ghostty-latte.enable = true;
     };
     programs = {
       shell = {
@@ -16,9 +17,12 @@
       cli = {
         coreutils.enable = true;
         claude-code.enable = true;
+        opencode.enable = true;
         fastfetch.enable = true;
+        ripgrep.enable = true;
       };
       development = {
+        git.enable = true;
         gnupg.enable = true;
         direnv.enable = true;
         devenv.enable = true;

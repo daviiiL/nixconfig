@@ -1,4 +1,19 @@
-{host, ...}: {
+{
+  host,
+  inputs,
+  config,
+  ...
+}: let
+  unstable = import inputs.nixpkgs-unstable.outPath {
+    system = host.system;
+    config.allowUnfree = true;
+  };
+
+  # 25.11's 580.142 driver doesn't build against the 7.1 kernel, and the
+  # 620.x branch has the Blackwell display/DSC fixes for the 5K monitor.
+  nvidiaDriver =
+    (unstable.linuxPackagesFor config.boot.kernelPackages.kernel).nvidiaPackages.latest;
+in {
   localSystem = {
     cachix.enable = true;
     core = {
@@ -29,7 +44,13 @@
     hardware = {
       audio.enable = true;
       bluetooth.enable = true;
-      graphics.amd.enable = true;
+      nvidia = {
+        enable = true;
+        driverPackage = nvidiaDriver;
+      };
+    };
+    services = {
+      gnome.full.enable = true;
     };
   };
 

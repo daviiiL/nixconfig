@@ -11,7 +11,9 @@ home-manager configuration, mirrors `system/`'s `localSystem.*` options pattern 
 - `wm/` — whole desktop sessions, one toggle each: `hyprland/` (+ ags), `niri/`
   (+ quickshell), `gnome/`. `wayland.nix` is the userland shared by hyprland and
   niri (launchers, lock/idle, clipboard, apps) and has no toggle of its own
-- `theme/` — theming (`base/` foundation, `catppuccin.nix`, `matugen.nix`, `gnome-custom/`)
+- `theme/` — theming (`base/` foundation, `catppuccin.nix`, `matugen.nix`, `gnome-custom/`,
+  `ghostty-latte.nix`). `catppuccin.nix` is not imported by `theme/default.nix`: its
+  upstream module trips over a stale `programs.antigravity` option when vscode is on
 - `platform/` — OS-specific glue (`darwin-applications.nix`)
 - `default.nix` — imports everything and holds the shared host boilerplate
   (identity from the `host` arg, allowUnfree, overlays, stateVersion)
@@ -22,11 +24,11 @@ Every leaf declares `options.localHome.<path>.enable` (matching its file path, e
 `programs/cli/ripgrep.nix` → `localHome.programs.cli.ripgrep`) and gates its body
 with `lib.mkIf cfg.enable`. Modules use plain `pkgs.<name>`; unstable pins live in
 `overlays/default.nix`. `flake.nix` imports `home/` for every host; host files
-only flip toggles (common combinations: "recipes" in the root README).
+only flip toggles, listed explicitly (no presets).
 
 A module may `lib.mkDefault`-enable another only when it can't work without it
 (e.g. `theme/matugen` → `theme.base`, `editors/nixvim` → `cli.ripgrep`). Bundles
-of "usually wanted together" belong in the README recipes, not in modules.
+of "usually wanted together" are not modules; each host file lists them itself.
 
 ## Carve-outs
 

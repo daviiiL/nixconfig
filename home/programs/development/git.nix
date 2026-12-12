@@ -20,19 +20,36 @@ in {
         # agent instructions
         "AGENTS.md"
         "CLAUDE.md"
+        "CLAUDE.local.md"
         "GEMINI.md"
-
-        # agent state
-        ".aider/"
-        ".claude/"
-        ".claude/settings.local.json"
-        ".cursor/"
+        ".clinerules"
         ".cursorignore"
         ".cursorrules"
+        ".windsurfrules"
+        ".mcp.json"
+
+        # agent state
+        ".agents/"
+        ".aider/"
+        ".amazonq/"
+        ".augment/"
+        ".claude/"
+        ".cline/"
+        ".codex/"
+        ".continue/"
+        ".copilot/"
+        ".cursor/"
         ".gemini/"
         ".gemini-clipboard/"
-        ".codex/"
+        ".junie/"
+        ".kiro/"
         ".opencode/"
+        ".roo/"
+        ".serena/"
+        ".specstory/"
+        ".taskmaster/"
+        ".trae/"
+        ".windsurf/"
 
         # logs
         "*.jsonl"

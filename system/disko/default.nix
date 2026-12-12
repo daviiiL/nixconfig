@@ -1,5 +1,5 @@
 # fresh installs only. gpt, esp on /boot, rest is luks2 -> btrfs @ @home @nix,
-# swapfile in @swap. passphrase comes from /tmp/disko-password, see README
+# swapfile in @swap. passphrase comes from /tmp/disko-password, see sh-scripts/install.sh
 {
   config,
   lib,

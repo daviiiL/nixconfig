@@ -39,10 +39,15 @@ This repo has been restructured enough times to have ancestors:
 nixrebuild    # sudo nixos-rebuild/darwin-rebuild switch 
 nixupdate     # nix flake update
 switchhome    # home-manager switch
-nix fmt       # alejandra
+nix fmt .     # alejandra (needs a path; bare `nix fmt` reads stdin)
 ```
 
 The first three are zsh functions. Subs in the nixconfig location when ran; falls back to `~/.config/nixconfig`
+
+New files must be `git add`ed (or `git add -N`) before the flake sees them.
+
+Fresh NixOS installs go through `sh-scripts/install.sh` (disko layout, LUKS passphrase
+in `/tmp/disko-password`).
 
 ## channels
 
@@ -63,7 +68,8 @@ No presets; host files set toggles explicitly.
 | packages | core, fonts, theme, microvm, docker, niri, hyprland |
 | security | doas, apparmor, firewall |
 | services | gnome, printing, greetd, flatpak, input methods, webcam |
-| darwin | settings, defaults, security, packages, homebrew |
+| darwin | settings, defaults, security, packages, homebrew (lives in `system/hardware/darwin/`) |
+| disko | declarative disk layout for fresh installs (luks2 + btrfs) |
 | cachix | binary caches |
 
 Vendor hardware goes in the host's `hardware` list in `flake.nix` as a
@@ -75,7 +81,7 @@ Vendor hardware goes in the host's `hardware` list in `flake.nix` as a
 | --- | --- |
 | programs | shell, cli, editors, terminals, browsers, development, communications, documents |
 | wm | full sessions: gnome, hyprland (ags), niri (quickshell) |
-| theme | base, catppuccin, matugen, gnome-custom |
+| theme | base, catppuccin, matugen, gnome-custom, ghostty-latte |
 | platform | darwin GUI app linking |
 
 Conventions: `home/README.md`.
