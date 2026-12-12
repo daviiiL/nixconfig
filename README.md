@@ -81,7 +81,7 @@ Vendor hardware goes in the host's `hardware` list in `flake.nix` as a
 | --- | --- |
 | programs | shell, cli, editors, terminals, browsers, development, communications, documents |
 | wm | full sessions: gnome, hyprland (ags), niri (quickshell) |
-| theme | base, catppuccin, matugen, gnome-custom, ghostty-latte |
+| theme | base, catppuccin, matugen, gnome-custom, ghostty-mocha |
 | platform | darwin GUI app linking |
 
 Conventions: `home/README.md`.

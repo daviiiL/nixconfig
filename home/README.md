@@ -12,7 +12,7 @@ home-manager configuration, mirrors `system/`'s `localSystem.*` options pattern 
   (+ quickshell), `gnome/`. `wayland.nix` is the userland shared by hyprland and
   niri (launchers, lock/idle, clipboard, apps) and has no toggle of its own
 - `theme/` — theming (`base/` foundation, `catppuccin.nix`, `matugen.nix`, `gnome-custom/`,
-  `ghostty-latte.nix`). `catppuccin.nix` is not imported by `theme/default.nix`: its
+  `ghostty-mocha.nix`). `catppuccin.nix` is not imported by `theme/default.nix`: its
   upstream module trips over a stale `programs.antigravity` option when vscode is on
 - `platform/` — OS-specific glue (`darwin-applications.nix`)
 - `default.nix` — imports everything and holds the shared host boilerplate

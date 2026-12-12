@@ -13,7 +13,7 @@ in {
   config = lib.mkIf cfg.enable {
     services = {
       dbus.packages = with pkgs; [
-        gcr
+        gcr_3
         gnome-settings-daemon
       ];
 

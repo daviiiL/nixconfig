@@ -7,7 +7,7 @@
     theme = {
       base.enable = true;
       matugen.enable = true;
-      ghostty-latte.enable = true;
+      ghostty-mocha.enable = true;
     };
     programs = {
       shell = {

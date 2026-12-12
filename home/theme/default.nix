@@ -3,7 +3,7 @@
     ./base
     ./matugen.nix
     ./gnome-custom
-    ./ghostty-latte.nix
+    ./ghostty-mocha.nix
   ];
 
   # catppuccin.nix gets imported per host. its module trips over a stale
