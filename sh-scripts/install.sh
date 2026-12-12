@@ -16,7 +16,8 @@ export SHELL=${BASH:-bash}
 
 G=$'\e[32m' R=$'\e[31m' Y=$'\e[33m' C=$'\e[36m' B=$'\e[1m' D=$'\e[2m' N=$'\e[0m'
 OK="${G}✓${N}" BAD="${R}✗${N}" WARN="${Y}!${N}"
-STAGES=(disko install repo done)
+STAGES=(disko install passwd repo done)
+USERPW_FILE=""
 
 usage() {
   cat <<EOF
@@ -192,7 +193,7 @@ summary() {
   kv gecos "$(q .description)"
   kv home "$(q .home)"
   kv groups "$(q '.groups | join(" ")')"
-  kv password "$(q 'if .hasPassword then "from config" else "none, passwd after boot" end')"
+  kv password "$(q 'if .hasPassword then "from config" else "prompted at install, hashed with mkpasswd" end')"
   kv admin "$(q '[(if .doas then "doas" else empty end), (if .sudo then "sudo" else empty end)] | join(" ")')"
   kv root "no password"
 
@@ -218,6 +219,7 @@ hostinfo() {
 label() {
   case $1 in
     install) echo "nixos-install" ;;
+    passwd) echo "login password" ;;
     repo) echo "copy repo" ;;
     *) echo "$1" ;;
   esac
@@ -343,6 +345,11 @@ run() {
     --mode destroy,format,mount --yes-wipe-all-disks --flake ".#$HOST"
   [[ -n ${DRY:-} ]] || shred -u "$PWFILE" 2>/dev/null || rm -f "$PWFILE"
   step install "${x[@]}" nixos-install -v --flake ".#$HOST" --no-root-passwd
+  if [[ $(q .hasPassword) == true || ! -f $STATE/userpw-hash ]]; then
+    mark passwd ok
+  else
+    step passwd "${x[@]}" apply_user_password
+  fi
   step repo "${x[@]}" copy_repo
   mark done ok
   echo 0 >"$STATE/result"
@@ -374,6 +381,7 @@ if has nix && [[ -z ${IN_SHELL:-} ]]; then
   has jq || tools+=(nixpkgs#jq)
   has curl || tools+=(nixpkgs#curl)
   has nixos-install || tools+=(nixpkgs#nixos-install-tools)
+  has mkpasswd || tools+=(nixpkgs#mkpasswd)
   if ((${#tools[@]})); then
     echo "getting ${tools[*]#nixpkgs#}"
     IN_SHELL=1 exec nix shell "${tools[@]}" --command bash "$SELF" "$@"
@@ -387,6 +395,7 @@ export STATE LOG HOST="" REPO=""
 
 cleanup() {
   [[ -f $PWFILE ]] && { shred -u "$PWFILE" 2>/dev/null || rm -f "$PWFILE"; }
+  [[ -n ${STATE:-} && -f $STATE/userpw-hash ]] && { shred -u "$STATE/userpw-hash" 2>/dev/null || rm -f "$STATE/userpw-hash"; }
   [[ -f $STATE/runner.pid ]] || rm -rf "$STATE"
 }
 trap cleanup EXIT
@@ -534,6 +543,70 @@ passphrase() {
   [[ -n $DRY ]] || printf '%s' "$a" >"$PWFILE"
 }
 
+# Interactive user password: read raw, hash with mkpasswd sha-512, store the
+# HASH only (never plaintext) at $STATE/userpw-hash with 0600, so the detached
+# --run subshell can apply it via chpasswd -e after nixos-install.
+user_password() {
+  [[ $(q .hasPassword) == true ]] && return 0
+  local user a b hash
+  user=$(q .user)
+  umask 077
+  echo
+  echo "login password for $user (hashed with mkpasswd sha-512; plaintext never written)"
+  while :; do
+    read -rsp "password: " a </dev/tty || return 1
+    echo
+    read -rsp "again: " b </dev/tty || return 1
+    echo
+    if [[ -z $a ]]; then
+      echo "empty, try again"
+      continue
+    fi
+    [[ $a == "$b" ]] && break
+    echo "no match"
+  done
+  if [[ -z $DRY ]]; then
+    hash=$(printf '%s' "$a" | mkpasswd -m sha-512 -s) || { a=""; b=""; echo "$BAD mkpasswd failed"; return 1; }
+    a=""; b=""
+    if [[ $hash != \$6\$* ]]; then
+      echo "$BAD mkpasswd produced an unexpected hash, refusing to continue"
+      hash=""
+      return 1
+    fi
+    printf '%s\n' "$hash" >"$STATE/userpw-hash"
+    chmod 600 "$STATE/userpw-hash"
+    hash=""
+  else
+    a=""; b=""
+  fi
+}
+
+# Runs inside --run. Reads the hash file, pipes "<user>:<hash>" into
+# chpasswd -e under nixos-enter. Verifies /mnt/etc/shadow afterwards and
+# shreds the hash on success. Any failure aborts the install step.
+apply_user_password() {
+  [[ -f $STATE/userpw-hash ]] || return 0
+  local user hash shadow
+  user=$(q .user)
+  hash=$(<"$STATE/userpw-hash")
+  if [[ $hash != \$6\$* ]]; then
+    echo "stored hash does not look like sha-512" >&2
+    return 1
+  fi
+  # single-quoted inner cmd: no shell expansion of the hash by nixos-enter.
+  if ! printf '%s:%s\n' "$user" "$hash" | nixos-enter --root /mnt -c 'chpasswd -e'; then
+    echo "chpasswd failed" >&2
+    return 1
+  fi
+  shadow=$(awk -F: -v u="$user" '$1==u{print $2}' /mnt/etc/shadow 2>/dev/null)
+  if [[ $shadow != \$6\$* ]]; then
+    echo "verification failed: $user shadow entry is '${shadow:-<empty>}'" >&2
+    return 1
+  fi
+  echo "password set for $user, verified in /mnt/etc/shadow"
+  shred -u "$STATE/userpw-hash" 2>/dev/null || rm -f "$STATE/userpw-hash"
+}
+
 choose_host() {
   local h
   load_hosts || { MSG="$BAD flake eval failed"; return 1; }
@@ -602,6 +675,7 @@ while :; do
         MSG="$BAD $(dev) isn't here"
       done
       passphrase || exit 0
+      user_password || exit 0
       wait_install
       ;;
     *) c="" ;;
