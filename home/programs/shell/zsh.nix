@@ -80,6 +80,7 @@ in {
         }
         ${rebuildFn}
         switchhome() { home-manager switch --flake "$(_nixconfig_root)" "$@"; }
+        homenews()   { home-manager news --flake "$(_nixconfig_root)" "$@"; }
         nixupdate()  { nix flake update --flake "$(_nixconfig_root)" "$@"; }
 
         export NVM_DIR="$HOME/.nvm"
@@ -88,6 +89,8 @@ in {
 
         # append, not prepend. flutter ships an older dart and the nix one has to win
         export PATH="$PATH:$HOME/Dev/tooling/flutter/bin"
+
+        [[ -d "/Applications/Visual Studio Code.app" ]] && export PATH="$PATH:/Applications/Visual Studio Code.app/Contents/Resources/app/bin"
 
         export BUN_INSTALL="$HOME/.bun"
         export PATH="$BUN_INSTALL/bin:$PATH"

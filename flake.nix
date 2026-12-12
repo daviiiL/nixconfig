@@ -38,8 +38,6 @@
       flake = false;
     };
 
-    nixpkgs-opencode.url = "github:nixos/nixpkgs/aa48d347080940b8a2b8d2f48228674e280a3514";
-
     nixos-hardware.url = "github:NixOS/nixos-hardware/master";
 
     disko = {

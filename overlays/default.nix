@@ -7,15 +7,13 @@
 in {
   inherit (unstable) claude-code devenv vscode leetgo gh;
   inherit (unstable) btop fzf zathura fuzzel anyrun hyprlock;
-  inherit (unstable) awww;
+  inherit (unstable) awww opencode;
 
   gnomeExtensions =
     prev.gnomeExtensions
     // {
       inherit (unstable.gnomeExtensions) appindicator dash-to-dock search-light;
     };
-
-  inherit (inputs.nixpkgs-opencode.legacyPackages.${final.stdenv.hostPlatform.system}) opencode;
 
   tectonic-unwrapped = prev.tectonic-unwrapped.overrideAttrs (old: {
     buildInputs =
@@ -24,6 +22,36 @@ in {
       (final.lib.versionAtLeast old.version "0.17.0" && !(builtins.elem final.aws-lc (old.buildInputs or [])))
       [final.aws-lc];
   });
+
+  # ngrok: nixpkgs lags upstream; bump by querying https://update.ngrok-agent.com/check
+  # (see nixpkgs pkgs/by-name/ng/ngrok/update.sh) and converting checksums with
+  # `nix hash convert --hash-algo sha256 --to sri <hex>`.
+  ngrok = let
+    version = "3.39.14";
+    sources = {
+      x86_64-linux = final.fetchurl {
+        url = "https://bin.ngrok.com/a/4soJEDnXcBE/ngrok-v3-${version}-linux-amd64";
+        hash = "sha256-2OAj1E5Ft1VkQkNxKnKV0/yL71OuZFgZm2Qx+9TDQKY=";
+      };
+      aarch64-linux = final.fetchurl {
+        url = "https://bin.ngrok.com/a/inZkxJnFBvM/ngrok-v3-${version}-linux-arm64";
+        hash = "sha256-Dur2278Kl86J9zokLoCDHB6VDT7fyQcON6rewoWV9+U=";
+      };
+      x86_64-darwin = final.fetchurl {
+        url = "https://bin.ngrok.com/a/7CY6XYYnuVe/ngrok-v3-${version}-darwin-amd64";
+        hash = "sha256-33OMG4y8zGlZI84bqKqpYJGx2v136GdMTInZsbPR8Oc=";
+      };
+      aarch64-darwin = final.fetchurl {
+        url = "https://bin.ngrok.com/a/nhDurA71FV2/ngrok-v3-${version}-darwin-arm64";
+        hash = "sha256-0A64ZHcKd+4LWfarsTZTCCYPVgDeoJgvvj/CpRpOfeE=";
+      };
+    };
+  in
+    prev.ngrok.overrideAttrs (old: {
+      inherit version;
+      src = sources.${final.stdenv.hostPlatform.system} or old.src;
+      passthru = (old.passthru or {}) // {inherit sources;};
+    });
 
   dart =
     if final.stdenv.hostPlatform.system == "aarch64-darwin"
