@@ -17,7 +17,13 @@ in {
       installVimSyntax = true;
       package = pkgs.ghostty;
 
-      settings.confirm-close-surface = false;
+      settings = {
+        confirm-close-surface = false;
+        keybind = [
+          "super+t=new_split:auto"
+          "super+w=close_surface"
+        ];
+      };
     };
   };
 }

@@ -51,7 +51,7 @@ in `/tmp/disko-password`).
 
 ## channels
 
-Stable channels mostly for all hosts, except nix-darwin builds are on unstable.
+Stable channel (26.11) for all hosts, nix-darwin included.
 `overlays/default.nix` defines all the overlays for the package exceptions. 
 
 ## modules

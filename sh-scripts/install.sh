@@ -445,7 +445,7 @@ demo_hosts() {
   echo "no nix, using a demo host on ${disk:-nothing}"
   jq -n --arg dev "${disk:-/dev/null}" --arg user "${SUDO_USER:-$(id -un)}" '
     def sv(m): {mountpoint: m, opts: ["compress=zstd", "noatime"]};
-    {demo: {user: $user, channel: "stable", system: "x86_64-linux", stateVersion: "25.11",
+    {demo: {user: $user, channel: "stable", system: "x86_64-linux", stateVersion: "26.11",
       disko: true, device: $dev, swap: 32, secureBoot: false, firmwareKeys: true,
       description: "demo", home: "/home/\($user)", hasPassword: false,
       groups: ["networkmanager", "wheel", "video", "input"], doas: false, sudo: true,

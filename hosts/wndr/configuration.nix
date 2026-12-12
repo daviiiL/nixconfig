@@ -9,8 +9,9 @@
     config.allowUnfree = true;
   };
 
-  # 25.11's 580.142 driver doesn't build against the 7.1 kernel, and the
-  # 620.x branch has the Blackwell display/DSC fixes for the 5K monitor.
+  # unstable's driver runs ahead of the stable channel's (620.85 vs 620.73 on
+  # 26.11), and the 620.x branch has the Blackwell display/DSC fixes for the
+  # 5K monitor. built against the config's kernel, so it tracks linuxPackages_latest.
   nvidiaDriver =
     (unstable.linuxPackagesFor config.boot.kernelPackages.kernel).nvidiaPackages.latest;
 in {
