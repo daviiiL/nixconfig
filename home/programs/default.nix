@@ -8,5 +8,6 @@
     ./communications
     ./cli
     ./documents
+    ./gaming
   ];
 }

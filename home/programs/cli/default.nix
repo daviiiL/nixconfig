@@ -5,6 +5,7 @@
     ./fastfetch.nix
     ./leetgo.nix
     ./networking.nix
+    ./nix-access-tokens.nix
     ./opencode.nix
     ./ripgrep.nix
   ];

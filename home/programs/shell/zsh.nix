@@ -1,6 +1,7 @@
 {
   config,
   lib,
+  pkgs,
   host,
   ...
 }: let
@@ -18,6 +19,20 @@
   rebuildFn = lib.optionalString (rebuild != null) ''
     nixrebuild() { ${rebuild} --flake "$(_nixconfig_root)" "$@"; }
   '';
+  darwinInputs = ["nix-darwin" "nix-homebrew" "homebrew-core" "homebrew-cask" "homebrew-speedtest" "homebrew-j178"];
+  nixupdateFn =
+    if host.kind == "darwin"
+    then ''nixupdate() { nix flake update --flake "$(_nixconfig_root)" "$@"; }''
+    else ''
+      nixupdate() {
+        local root=$(_nixconfig_root)
+        if (( $# == 0 )); then
+          set -- $(${pkgs.jq}/bin/jq -r --argjson skip '${builtins.toJSON darwinInputs}' \
+            '.nodes.root.inputs | keys - $skip | .[]' "$root/flake.lock")
+        fi
+        nix flake update --flake "$root" "$@"
+      }
+    '';
 in {
   options.localHome.programs.shell.zsh = {
     enable = lib.mkEnableOption "zsh shell configuration";
@@ -81,7 +96,7 @@ in {
         ${rebuildFn}
         switchhome() { home-manager switch --flake "$(_nixconfig_root)" "$@"; }
         homenews()   { home-manager news --flake "$(_nixconfig_root)" "$@"; }
-        nixupdate()  { nix flake update --flake "$(_nixconfig_root)" "$@"; }
+        ${nixupdateFn}
 
         export NVM_DIR="$HOME/.nvm"
         [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"

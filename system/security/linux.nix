@@ -37,7 +37,6 @@ in {
         "kernel.sysrq" = 4;
         "kernel.yama.ptrace_scope" = 2;
         "net.core.bpf_jit_enable" = false;
-        "kernel.ftrace_enabled" = false;
       };
 
       blacklistedKernelModules = [

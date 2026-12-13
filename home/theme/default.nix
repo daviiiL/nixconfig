@@ -2,7 +2,6 @@
   imports = [
     ./base
     ./matugen.nix
-    ./gnome-custom
     ./ghostty-mocha.nix
   ];
 

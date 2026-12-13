@@ -56,7 +56,7 @@
     };
 
     quickshell = {
-      url = "git+https://git.outfoxxed.me/outfoxxed/quickshell";
+      url = "git+https://git.outfoxxed.me/quickshell/quickshell?shallow=1";
       inputs.nixpkgs.follows = "nixpkgs-unstable";
     };
 

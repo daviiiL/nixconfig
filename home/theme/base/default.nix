@@ -11,19 +11,10 @@ in {
   ];
 
   options.localHome.theme.base.enable =
-    lib.mkEnableOption "shared theme base (adw-gtk3, Papirus icons, Bibata cursor, font)";
+    lib.mkEnableOption "shared theme base (adw-gtk3, Papirus icons, font)";
 
   config = lib.mkIf cfg.enable {
     localHome.theme.base.font.enable = lib.mkDefault true;
-
-    home.pointerCursor = {
-      enable = true;
-      gtk.enable = true;
-      x11.enable = true;
-      package = pkgs.bibata-cursors;
-      name = "Bibata-Modern-Classic";
-      size = 24;
-    };
 
     gtk = {
       enable = true;

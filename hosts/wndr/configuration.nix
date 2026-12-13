@@ -49,6 +49,7 @@ in {
         enable = true;
         driverPackage = nvidiaDriver;
       };
+      caffeinated.enable = true;
     };
     services = {
       gnome.full.enable = true;

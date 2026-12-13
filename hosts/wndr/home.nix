@@ -3,6 +3,14 @@
     wm = {
       hyprland.enable = true;
       gnome.enable = true;
+      gnome.customizations = {
+        close-keybind.enable = true;
+        cursor-theme.enable = true;
+        fractional-scaling.enable = true;
+        no-auto-suspend.enable = true;
+        terminal-keybind.enable = true;
+        wake-display.enable = true;
+      };
     };
     theme = {
       base.enable = true;
@@ -15,6 +23,7 @@
         starship.enable = true;
       };
       cli = {
+        nix-access-tokens.enable = true;
         coreutils.enable = true;
         claude-code.enable = true;
         opencode.enable = true;

@@ -64,8 +64,8 @@ No presets; host files set toggles explicitly.
 | category | covers |
 | --- | --- |
 | core | boot, locale, network, nix settings, shell, user |
-| hardware | laptop, audio, power, bluetooth, integrated and discrete graphics |
-| packages | core, fonts, theme, microvm, docker, niri, hyprland |
+| hardware | laptop, audio, power, bluetooth, caffeinated (no sleep), integrated and discrete graphics |
+| packages | core, fonts, theme, microvm, docker, niri, hyprland, gaming (steam, gamemode, gamescope, ntsync) |
 | security | doas, apparmor, firewall |
 | services | gnome, printing, greetd, flatpak, input methods, webcam |
 | darwin | settings, defaults, security, packages, homebrew (lives in `system/hardware/darwin/`) |
@@ -79,9 +79,9 @@ Vendor hardware goes in the host's `hardware` list in `flake.nix` as a
 
 | category | covers |
 | --- | --- |
-| programs | shell, cli, editors, terminals, browsers, development, communications, documents |
+| programs | shell, cli, editors, terminals, browsers, development, communications, documents, gaming |
 | wm | full sessions: gnome, hyprland (ags), niri (quickshell) |
-| theme | base, catppuccin, matugen, gnome-custom, ghostty-mocha |
+| theme | base, catppuccin, matugen, ghostty-mocha |
 | platform | darwin GUI app linking |
 
 Conventions: `home/README.md`.

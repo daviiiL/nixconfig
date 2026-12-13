@@ -19,6 +19,7 @@ in {
 
       settings = {
         confirm-close-surface = false;
+        window-padding-x = 10;
         keybind = [
           "super+t=new_split:auto"
           "super+w=close_surface"

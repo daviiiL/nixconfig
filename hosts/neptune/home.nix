@@ -7,6 +7,7 @@
         starship.enable = true;
       };
       cli = {
+        nix-access-tokens.enable = true;
         coreutils.enable = true;
         opencode.enable = true;
         networking.enable = true;

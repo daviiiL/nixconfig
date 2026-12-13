@@ -303,11 +303,11 @@
     "homebrew-cask": {
       "flake": false,
       "locked": {
-        "lastModified": 1797037199,
-        "narHash": "sha256-qMWh7Kx0jJSYYNrAK6Qf01tf5YjtKIWwGc7HA4p2qpk=",
+        "lastModified": 1797074065,
+        "narHash": "sha256-eZa4mRcKRQY1aUImx4gNbu/t7bMPSF70ExMQGZTr23A=",
         "owner": "homebrew",
         "repo": "homebrew-cask",
-        "rev": "a487129426e945a1e6bd055409605a98765ba8d3",
+        "rev": "3c032827c2b14c7f9152b1fbb346c6354c3fc570",
         "type": "github"
       },
       "original": {
@@ -319,11 +319,11 @@
     "homebrew-core": {
       "flake": false,
       "locked": {
-        "lastModified": 1797038737,
-        "narHash": "sha256-Qav3oAcfkfDDQw7iOu+PqUk5iHpNi2LhAbpsAeSnMtk=",
+        "lastModified": 1797073682,
+        "narHash": "sha256-z4PEPWRseAUw1htbGwpIFwtbUuFyW47O+GyFEadjvDU=",
         "owner": "homebrew",
         "repo": "homebrew-core",
-        "rev": "3c346434fa4c7fee696f4830dfad33fc121a4ce8",
+        "rev": "82e378b752bc63a1c2f591b33f66c51f7efbeed2",
         "type": "github"
       },
       "original": {
@@ -799,13 +799,14 @@
         "narHash": "sha256-TiCGqLMpNIy7FERewgfKVluPsLVF96uc6x6xwZnMjdQ=",
         "ref": "refs/heads/master",
         "rev": "9b0f339b19057f4731bf3b48293307d7ef241671",
-        "revCount": 879,
+        "shallow": true,
         "type": "git",
-        "url": "https://git.outfoxxed.me/outfoxxed/quickshell"
+        "url": "https://git.outfoxxed.me/quickshell/quickshell"
       },
       "original": {
+        "shallow": true,
         "type": "git",
-        "url": "https://git.outfoxxed.me/outfoxxed/quickshell"
+        "url": "https://git.outfoxxed.me/quickshell/quickshell"
       }
     },
     "root": {

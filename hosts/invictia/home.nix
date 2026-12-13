@@ -1,9 +1,14 @@
 {
   localHome = {
     wm.gnome.enable = true;
+    wm.gnome.customizations = {
+      close-keybind.enable = true;
+      cursor-theme.enable = true;
+      fractional-scaling.enable = true;
+      terminal-keybind.enable = true;
+    };
     theme = {
       base.enable = true;
-      gnome-custom.enable = true;
     };
     programs = {
       shell = {
@@ -11,6 +16,7 @@
         starship.enable = true;
       };
       cli = {
+        nix-access-tokens.enable = true;
         coreutils.enable = true;
         claude-code.enable = true;
         fastfetch.enable = true;
