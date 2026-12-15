@@ -59,7 +59,7 @@ in {
       };
 
       global.autoUpdate = false;
-      enableZshIntegration = true;
+      # no enableZshIntegration: nix-homebrew already adds brew shellenv
     };
   };
 }
