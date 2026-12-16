@@ -7,5 +7,6 @@
     ./no-auto-suspend.nix
     ./terminal-keybind.nix
     ./wake-display.nix
+    ./defaultWallpaper.nix
   ];
 }

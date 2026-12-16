@@ -10,6 +10,7 @@
         natural-scrolling.enable = true;
         no-auto-suspend.enable = true;
         terminal-keybind.enable = true;
+        defaultWallpaper.enable = true;
         wake-display.enable = true;
       };
     };
