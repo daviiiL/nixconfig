@@ -17,5 +17,12 @@ in {
       AllowHybridSleep = "no";
       AllowSuspendThenHibernate = "no";
     };
+
+    # usb autosuspend off: the kernel default covers devices found at boot,
+    # the udev rule covers hotplugged ones and drivers that re-enable it
+    boot.kernelParams = ["usbcore.autosuspend=-1"];
+    services.udev.extraRules = ''
+      ACTION=="add", SUBSYSTEM=="usb", TEST=="power/control", ATTR{power/control}="on"
+    '';
   };
 }

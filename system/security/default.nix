@@ -1,3 +1,6 @@
 {
-  imports = [./linux.nix];
+  imports = [
+    ./dma-protection.nix
+    ./linux.nix
+  ];
 }
