@@ -74,7 +74,13 @@ in {
       history.path = "$HOME/.zsh_history";
       history.ignorePatterns = ["rm *" "pkill *" "cp *"];
 
-      initContent = ''
+      initContent = lib.mkMerge [
+        # local, unmanaged dir hashes (`hash -d name=/path` lines). order 1160 so
+        # it lands after hm's dirHashes (1150) and can override them
+        (lib.mkOrder 1160 ''
+          [[ -r "$HOME/.zdirhashes" ]] && source "$HOME/.zdirhashes"
+        '')
+        ''
         if [ -f "$HOME/.zprofile" ]; then
           source "$HOME/.zprofile"
         fi
@@ -121,7 +127,8 @@ in {
         # sdkman wants to be last
         export SDKMAN_DIR="$HOME/.sdkman"
         [[ -s "$HOME/.sdkman/bin/sdkman-init.sh" ]] && source "$HOME/.sdkman/bin/sdkman-init.sh"
-      '';
+      ''
+      ];
     };
   };
 }

@@ -35,6 +35,7 @@ in {
         "kernel.printk" = "3 3 3 3";
         "dev.tty.ldisc_autoload" = 0;
         "kernel.sysrq" = 4;
+        # "kernel.ftrace_enabled" = false;
         "kernel.yama.ptrace_scope" = 2;
         "net.core.bpf_jit_enable" = false;
       };
