@@ -9,5 +9,6 @@
     ./cli
     ./documents
     ./gaming
+    ./engineering
   ];
 }

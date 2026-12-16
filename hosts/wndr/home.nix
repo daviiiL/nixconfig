@@ -46,6 +46,7 @@
         vscode.enable = true;
       };
       documents.zathura.enable = true;
+      engineering.blender.enable = true;
       terminals = {
         alacritty.enable = true;
         ghostty.enable = true;
