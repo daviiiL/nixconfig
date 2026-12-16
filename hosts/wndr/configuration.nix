@@ -51,6 +51,10 @@ in {
         driverPackage = nvidiaDriver;
       };
       caffeinated.enable = true;
+      kvm = {
+        enable = true;
+        cpu = "intel";
+      };
     };
     services = {
       gnome.full.enable = true;
