@@ -1,7 +1,6 @@
 {
   config,
   lib,
-  pkgs,
   ...
 }: let
   cfg = config.localHome.programs.editors.vscode;
@@ -12,7 +11,6 @@ in {
   config = lib.mkIf cfg.enable {
     programs.vscode = {
       enable = true;
-      package = pkgs.vscode;
 
       profiles.default = {
         enableUpdateCheck = true;

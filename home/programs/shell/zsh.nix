@@ -33,6 +33,17 @@
         nix flake update --flake "$root" "$@"
       }
     '';
+  # nvm itself is a manual ~/.nvm install, not hm. only hosts with node
+  # development on source it
+  nvmInit = lib.optionalString config.localHome.programs.development.languages.node.enable ''
+
+    export NVM_DIR="$HOME/.nvm"
+    # --no-use: `nvm use` on every start costs ~350ms. put the default
+    # node on PATH by hand instead (needs alias/default to be a number)
+    [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh" --no-use
+    [[ -r $NVM_DIR/alias/default ]] && () { local v=($NVM_DIR/versions/node/v$(<$NVM_DIR/alias/default)*(Nn[-1])); [[ -n $v ]] && path=($v/bin $path) }
+    [ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"
+  '';
 in {
   options.localHome.programs.shell.zsh = {
     enable = lib.mkEnableOption "zsh shell configuration";
@@ -97,14 +108,7 @@ in {
         switchhome() { home-manager switch --flake "$(_nixconfig_root)" "$@"; }
         homenews()   { home-manager news --flake "$(_nixconfig_root)" "$@"; }
         ${nixupdateFn}
-
-        export NVM_DIR="$HOME/.nvm"
-        # --no-use: `nvm use` on every start costs ~350ms. put the default
-        # node on PATH by hand instead (needs alias/default to be a number)
-        [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh" --no-use
-        () { local v=($NVM_DIR/versions/node/v$(<$NVM_DIR/alias/default)*(Nn[-1])); [[ -n $v ]] && path=($v/bin $path) }
-        [ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"
-
+        ${nvmInit}
         # append, not prepend. flutter ships an older dart and the nix one has to win
         export PATH="$PATH:$HOME/Dev/tooling/flutter/bin"
 

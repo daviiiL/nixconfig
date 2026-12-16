@@ -26,7 +26,8 @@ This repo has been restructured enough times to have ancestors:
 
 ```sh
 .
-├── flake.nix      # inputs, hosts attrset 
+├── flake.nix      # inputs, imports flake/
+├── flake          # flake-parts modules: hosts attrset, checks, devshell, install app
 ├── overlays       # package pins 
 ├── hosts          # per-host entrypoint
 ├── system         # sys-level 
@@ -72,7 +73,7 @@ No presets; host files set toggles explicitly.
 | disko | declarative disk layout for fresh installs (luks2 + btrfs) |
 | cachix | binary caches |
 
-Vendor hardware goes in the host's `hardware` list in `flake.nix` as a
+Vendor hardware goes in the host's `hardware` list in `flake/hosts.nix` as a
 [nixos-hardware](https://github.com/NixOS/nixos-hardware) module name.
 
 ### home
@@ -81,7 +82,7 @@ Vendor hardware goes in the host's `hardware` list in `flake.nix` as a
 | --- | --- |
 | programs | shell, cli, editors, terminals, browsers, development, communications, documents, gaming |
 | wm | full sessions: gnome, hyprland (ags), niri (quickshell) |
-| theme | base, catppuccin, matugen, ghostty-mocha |
+| theme | base, matugen, ghostty-mocha |
 | platform | darwin GUI app linking |
 
 Conventions: `home/README.md`.

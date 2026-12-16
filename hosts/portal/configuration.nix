@@ -1,4 +1,4 @@
-{host, ...}: {
+{
   localSystem = {
     cachix.enable = true;
     core = {
@@ -33,8 +33,4 @@
       printing.enable = true;
     };
   };
-
-  networking.hostName = host.name;
-
-  system.stateVersion = host.stateVersion;
 }

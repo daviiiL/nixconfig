@@ -60,8 +60,4 @@ in {
       gnome.full.enable = true;
     };
   };
-
-  networking.hostName = host.name;
-
-  system.stateVersion = host.stateVersion;
 }

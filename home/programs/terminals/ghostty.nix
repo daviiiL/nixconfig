@@ -1,7 +1,6 @@
 {
   config,
   lib,
-  pkgs,
   ...
 }: let
   cfg = config.localHome.programs.terminals.ghostty;
@@ -12,10 +11,8 @@ in {
   config = lib.mkIf cfg.enable {
     programs.ghostty = {
       enable = true;
-      enableFishIntegration = true;
       enableZshIntegration = true;
       installVimSyntax = true;
-      package = pkgs.ghostty;
 
       settings = {
         confirm-close-surface = false;
