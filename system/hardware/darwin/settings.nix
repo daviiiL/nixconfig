@@ -15,6 +15,18 @@ in {
   };
 
   config = lib.mkIf cfg.enable {
+    # home-manager owns interactive zsh. programs.zsh.enable stays on:
+    # /etc/zshenv is what loads the nix-darwin environment
+    programs.zsh = {
+      # hm runs compinit. a second one here never agrees with it on the
+      # fpath file count, so ~/.zcompdump got rebuilt twice per shell
+      enableGlobalCompInit = false;
+      # nvm and sdkman call bashcompinit themselves
+      enableBashCompletion = false;
+      # starship sets the prompt
+      promptInit = "";
+    };
+
     nix = {
       optimise.automatic = true;
       settings.experimental-features = ["nix-command" "flakes"];
