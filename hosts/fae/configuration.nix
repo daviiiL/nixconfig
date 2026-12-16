@@ -1,4 +1,4 @@
-{host, ...}: {
+{
   localSystem = {
     cachix.enable = true;
     core = {
@@ -38,12 +38,7 @@
     };
   };
 
-  boot.initrd.luks = {
-    reusePassphrases = true;
-    devices."luks-80f98bd2-cded-407a-a0fc-9bfbce219dfd".device = "/dev/disk/by-uuid/80f98bd2-cded-407a-a0fc-9bfbce219dfd";
-  };
-
-  networking.hostName = host.name;
-
-  system.stateVersion = host.stateVersion;
+  # swap is a second luks device. systemd-cryptsetup's default password-cache
+  # retries the root passphrase on it, so one prompt unlocks both
+  boot.initrd.luks.devices."luks-80f98bd2-cded-407a-a0fc-9bfbce219dfd".device = "/dev/disk/by-uuid/80f98bd2-cded-407a-a0fc-9bfbce219dfd";
 }

@@ -1,4 +1,4 @@
-{host, ...}: {
+{
   localSystem = {
     cachix.enable = true;
     core = {
@@ -35,8 +35,4 @@
       bluetooth.enable = true;
     };
   };
-
-  networking.hostName = host.name;
-
-  system.stateVersion = host.stateVersion;
 }

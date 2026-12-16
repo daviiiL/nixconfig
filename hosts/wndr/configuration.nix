@@ -42,6 +42,7 @@ in {
       apparmor = true;
       firewall = true;
     };
+    security.dmaProtection.enable = true;
     hardware = {
       audio.enable = true;
       bluetooth.enable = true;
@@ -50,13 +51,13 @@ in {
         driverPackage = nvidiaDriver;
       };
       caffeinated.enable = true;
+      kvm = {
+        enable = true;
+        cpu = "intel";
+      };
     };
     services = {
       gnome.full.enable = true;
     };
   };
-
-  networking.hostName = host.name;
-
-  system.stateVersion = host.stateVersion;
 }

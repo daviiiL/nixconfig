@@ -5,6 +5,7 @@
     ./caffeinated.nix
     ./graphics.nix
     ./intel-arc.nix
+    ./kvm.nix
     ./laptop.nix
     ./nvidia.nix
     ./power.nix

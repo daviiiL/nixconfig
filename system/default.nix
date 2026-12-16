@@ -27,9 +27,10 @@
   nixpkgs = {
     hostPlatform = lib.mkDefault host.system;
     overlays = [outputs.overlays.default];
-    config = {
-      allowUnfree = true;
-      allowUnfreePredicate = _: true;
-    };
+    config.allowUnfree = true;
   };
+
+  networking.hostName = host.name;
+  # nix-darwin counts its own integer stateVersion, separate from home-manager's
+  system.stateVersion = host.systemStateVersion or host.stateVersion;
 }

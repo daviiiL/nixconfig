@@ -1,5 +1,4 @@
 {
-  lib,
   outputs,
   host,
   ...
@@ -28,5 +27,4 @@ in {
   };
 
   programs.home-manager.enable = true;
-  systemd.user.startServices = lib.mkIf (!isDarwin) "sd-switch";
 }

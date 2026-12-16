@@ -5,7 +5,7 @@
     config.allowUnfree = true;
   };
 in {
-  inherit (unstable) claude-code devenv vscode leetgo gh;
+  inherit (unstable) claude-code devenv vscode gh;
   inherit (unstable) btop fzf zathura fuzzel anyrun hyprlock;
   inherit (unstable) awww opencode;
 
