@@ -1,5 +1,3 @@
-# host identity lives here; configurations get generated from it and reach
-# modules as the `host` specialArg
 {
   inputs,
   self,

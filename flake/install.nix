@@ -1,6 +1,4 @@
-# on the live iso: clone the repo, cd in, `nix run .#install`. runs the checkout's
-# own install.sh (so it installs from the local tree, unpushed hosts included)
-# with its tools pinned on PATH instead of fetched through `nix shell`
+# run by `nix run .#install`. invokes the live iso flake installation process per host.
 {
   perSystem = {
     lib,
