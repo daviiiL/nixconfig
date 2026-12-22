@@ -40,6 +40,7 @@ in {
       kdePackages.qt5compat
       kdePackages.qtdeclarative
       kdePackages.qtsvg
+      kdePackages.qtimageformats
       material-symbols
       xdg-desktop-portal
       jetbrains-mono

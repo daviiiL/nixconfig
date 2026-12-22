@@ -20,6 +20,9 @@ in {
       brightnessctl
       libnotify
       playerctl
+      xwayland-satellite
+      swayidle
+      shikane
     ];
   };
 }
