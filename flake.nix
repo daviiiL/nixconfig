@@ -59,6 +59,8 @@
       url = "github:imiric/qml-niri/main";
       inputs.nixpkgs.follows = "nixpkgs-unstable";
       inputs.quickshell.follows = "quickshell";
+      # its own flake-parts pins a 25.11 lib that trips lix's or-as-identifier warning
+      inputs.flake-parts.follows = "flake-parts";
     };
 
     nixviii.url = "github:daviiiL/nixviii";
