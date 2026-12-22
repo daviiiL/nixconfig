@@ -20,6 +20,7 @@ in {
     core = {
       boot.enable = true;
       boot.secureBoot = true;
+      lix.enable = true;
       locale.enable = true;
       network.enable = true;
       settings.enable = true;
