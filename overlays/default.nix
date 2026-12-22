@@ -7,7 +7,26 @@
 in {
   inherit (unstable) claude-code devenv vscode gh;
   inherit (unstable) btop fzf zathura fuzzel anyrun hyprlock;
-  inherit (unstable) awww opencode;
+  inherit (unstable) awww;
+
+  # opencode: unstable lags upstream releases; bump version + src hash, then
+  # build once with lib.fakeHash for bunDeps to get its new hash.
+  opencode = unstable.opencode.overrideAttrs (finalAttrs: old: {
+    version = "2.6.6";
+    src = final.fetchFromGitHub {
+      owner = "anomalyco";
+      repo = "opencode";
+      tag = "v${finalAttrs.version}";
+      hash = "sha256-auOGbFQFl1APLnj6zF1GBdrsuwi7ee1/k46HgS/+O/4=";
+    };
+    bunDeps = old.bunDeps.overrideAttrs {
+      inherit (finalAttrs) version src;
+      outputHash = "sha256-7kLQ0Jzj/itC3SIMnw899GAYEfnXFN37RNgq3cadj7g=";
+    };
+    # 2.6 embeds a rune web bundle built with pwsh; skip it (tui only, no `opencode web` ui)
+    buildPhase =
+      builtins.replaceStrings ["--skip-ripgrep"] ["--skip-ripgrep --skip-web-ui"] old.buildPhase;
+  });
 
   gnomeExtensions =
     prev.gnomeExtensions
