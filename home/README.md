@@ -26,7 +26,7 @@ with `lib.mkIf cfg.enable`. Modules use plain `pkgs.<name>`; unstable pins live 
 only flip toggles, listed explicitly (no presets).
 
 A module may `lib.mkDefault`-enable another only when it can't work without it
-(e.g. `theme/matugen` → `theme.base`, `editors/nixvim` → `cli.ripgrep`). Bundles
+(e.g. `theme/matugen` → `theme.base`, `theme/base` → `theme.base.font`). Bundles
 of "usually wanted together" are not modules; each host file lists them itself.
 
 ## Carve-outs

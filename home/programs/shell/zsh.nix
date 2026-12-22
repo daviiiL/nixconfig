@@ -89,7 +89,7 @@ in {
         # local, unmanaged dir hashes (`hash -d name=/path` lines). order 1160 so
         # it lands after hm's dirHashes (1150) and can override them
         (lib.mkOrder 1160 ''
-          [[ -r "$HOME/.zdirhashes" ]] && source "$HOME/.zdirhashes"
+          [[ -r "$HOME/.zpaths" ]] && source "$HOME/.zpaths"
         '')
         ''
         if [ -f "$HOME/.zprofile" ]; then
