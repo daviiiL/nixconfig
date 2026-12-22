@@ -7,6 +7,7 @@
     ./intel-arc.nix
     ./kvm.nix
     ./laptop.nix
+    ./peripherals
     ./nvidia.nix
     ./power.nix
   ];

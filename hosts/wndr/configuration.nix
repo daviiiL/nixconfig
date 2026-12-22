@@ -51,6 +51,7 @@ in {
         driverPackage = nvidiaDriver;
       };
       caffeinated.enable = true;
+      peripherals.nuphy.enable = true;
       kvm = {
         enable = true;
         cpu = "intel";
