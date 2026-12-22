@@ -35,6 +35,7 @@ in {
       core.enable = true;
       fonts.enable = true;
       microvm.enable = true;
+      niri.enable = true;
     };
     security.linux = {
       enable = true;

@@ -6,7 +6,7 @@
   };
 in {
   inherit (unstable) claude-code devenv vscode gh;
-  inherit (unstable) btop fzf zathura fuzzel anyrun hyprlock;
+  inherit (unstable) btop fzf zathura hyprlock;
   inherit (unstable) awww;
 
   # opencode: unstable lags upstream releases; bump version + src hash, then

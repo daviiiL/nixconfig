@@ -9,11 +9,6 @@
 in {
   config = lib.mkIf (wm.hyprland.enable || wm.niri.enable) {
     home.packages = with pkgs; [
-      # launchers
-      fuzzel
-      bemenu
-      anyrun
-
       # screen
       awww
       brillo
