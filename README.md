@@ -31,7 +31,9 @@ This repo has been restructured enough times to have ancestors:
 ├── overlays       # package pins 
 ├── hosts          # per-host entrypoint
 ├── system         # sys-level 
-└── home           # userspace home manager
+├── home           # userspace home manager
+├── sh-scripts     # install, generation trimming, corsair hidraw perms
+└── assets         # wallpapers
 ```
 
 ## commands
@@ -40,19 +42,27 @@ This repo has been restructured enough times to have ancestors:
 nixrebuild    # sudo nixos-rebuild/darwin-rebuild switch 
 nixupdate     # nix flake update
 switchhome    # home-manager switch
+homenews      # home-manager news
 nix fmt .     # alejandra (needs a path; bare `nix fmt` reads stdin)
 ```
 
-The first three are zsh functions. Subs in the nixconfig location when ran; falls back to `~/.config/nixconfig`
+The first four are zsh functions. Subs in the nixconfig location when ran; falls back to `~/.config/nixconfig`.
+On linux, `nixupdate` with no args skips the darwin-only inputs.
 
 New files must be `git add`ed (or `git add -N`) before the flake sees them.
 
 Fresh NixOS installs go through `sh-scripts/install.sh` (disko layout, LUKS passphrase
-in `/tmp/disko-password`).
+in `/tmp/disko-password`). On the live iso, clone the repo and run `nix run .#install`,
+or pipe it from github:
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/daviiiL/nixconfig/main/sh-scripts/install.sh | sudo bash
+```
 
 ## channels
 
-Stable channel (26.11) for all hosts, nix-darwin included.
+Stable channel (26.11) for all hosts, nix-darwin included. `nixpkgs-unstable` is only
+followed by ags, quickshell, and qml-niri.
 `overlays/default.nix` defines all the overlays for the package exceptions. 
 
 ## modules
@@ -64,10 +74,10 @@ No presets; host files set toggles explicitly.
 
 | category | covers |
 | --- | --- |
-| core | boot, locale, network, nix settings, shell, user |
-| hardware | laptop, audio, power, bluetooth, caffeinated (no sleep), integrated and discrete graphics |
+| core | boot, secure boot, locale, network, nix settings, shell, user |
+| hardware | laptop, audio, power, bluetooth, caffeinated (no sleep), graphics, intel arc, nvidia, kvm |
 | packages | core, fonts, theme, microvm, docker, niri, hyprland, gaming (steam, gamemode, gamescope, ntsync) |
-| security | doas, apparmor, firewall |
+| security | doas, apparmor, firewall, dma protection |
 | services | gnome, printing, greetd, flatpak, input methods, webcam |
 | darwin | settings, defaults, security, packages, homebrew (lives in `system/hardware/darwin/`) |
 | disko | declarative disk layout for fresh installs (luks2 + btrfs) |
@@ -80,7 +90,7 @@ Vendor hardware goes in the host's `hardware` list in `flake/hosts.nix` as a
 
 | category | covers |
 | --- | --- |
-| programs | shell, cli, editors, terminals, browsers, development, communications, documents, gaming |
+| programs | shell, cli, editors, terminals, browsers, development, communications, documents, gaming, engineering |
 | wm | full sessions: gnome, hyprland (ags), niri (quickshell) |
 | theme | base, matugen, ghostty-mocha |
 | platform | darwin GUI app linking |

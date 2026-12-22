@@ -85,47 +85,54 @@ in {
       history.path = "$HOME/.zsh_history";
       history.ignorePatterns = ["rm *" "pkill *" "cp *"];
 
-      initContent = ''
-        if [ -f "$HOME/.zprofile" ]; then
-          source "$HOME/.zprofile"
-        fi
-
-        # old pre-nix zshrc. starship/direnv init comes from hm
-        [ -f "$HOME/.config/zshconfig/index.zsh" ] && source "$HOME/.config/zshconfig/index.zsh"
-
-        # use the checkout we're in (worktrees etc) if it's actually this flake,
-        # otherwise running these inside some other flake builds the wrong thing
-        _nixconfig_root() {
-          local root
-          root=$(git rev-parse --show-toplevel 2>/dev/null)
-          if [[ -n $root && -d "$root/hosts/${host.name}" ]]; then
-            print -r -- "$root"
-          else
-            print -r -- "''${NIXCONFIG:-${cfg.flakePath}}"
+      initContent = lib.mkMerge [
+        # local, unmanaged dir hashes (`hash -d name=/path` lines). order 1160 so
+        # it lands after hm's dirHashes (1150) and can override them
+        (lib.mkOrder 1160 ''
+          [[ -r "$HOME/.zpaths" ]] && source "$HOME/.zpaths"
+        '')
+        ''
+          if [ -f "$HOME/.zprofile" ]; then
+            source "$HOME/.zprofile"
           fi
-        }
-        ${rebuildFn}
-        switchhome() { home-manager switch --flake "$(_nixconfig_root)" "$@"; }
-        homenews()   { home-manager news --flake "$(_nixconfig_root)" "$@"; }
-        ${nixupdateFn}
-        ${nvmInit}
-        # append, not prepend. flutter ships an older dart and the nix one has to win
-        export PATH="$PATH:$HOME/Dev/tooling/flutter/bin"
 
-        [[ -d "/Applications/Visual Studio Code.app" ]] && export PATH="$PATH:/Applications/Visual Studio Code.app/Contents/Resources/app/bin"
+          # old pre-nix zshrc. starship/direnv init comes from hm
+          [ -f "$HOME/.config/zshconfig/index.zsh" ] && source "$HOME/.config/zshconfig/index.zsh"
 
-        export BUN_INSTALL="$HOME/.bun"
-        export PATH="$BUN_INSTALL/bin:$PATH"
-        [ -s "$HOME/.bun/_bun" ] && source "$HOME/.bun/_bun"
+          # use the checkout we're in (worktrees etc) if it's actually this flake,
+          # otherwise running these inside some other flake builds the wrong thing
+          _nixconfig_root() {
+            local root
+            root=$(git rev-parse --show-toplevel 2>/dev/null)
+            if [[ -n $root && -d "$root/hosts/${host.name}" ]]; then
+              print -r -- "$root"
+            else
+              print -r -- "''${NIXCONFIG:-${cfg.flakePath}}"
+            fi
+          }
+          ${rebuildFn}
+          switchhome() { home-manager switch --flake "$(_nixconfig_root)" "$@"; }
+          homenews()   { home-manager news --flake "$(_nixconfig_root)" "$@"; }
+          ${nixupdateFn}
+          ${nvmInit}
+          # append, not prepend. flutter ships an older dart and the nix one has to win
+          export PATH="$PATH:$HOME/Dev/tooling/flutter/bin"
 
-        export PYENV_ROOT="$HOME/.pyenv"
-        [[ -d $PYENV_ROOT/bin ]] && export PATH="$PYENV_ROOT/bin:$PATH"
-        command -v pyenv >/dev/null && eval "$(pyenv init - zsh)"
+          [[ -d "/Applications/Visual Studio Code.app" ]] && export PATH="$PATH:/Applications/Visual Studio Code.app/Contents/Resources/app/bin"
 
-        # sdkman wants to be last
-        export SDKMAN_DIR="$HOME/.sdkman"
-        [[ -s "$HOME/.sdkman/bin/sdkman-init.sh" ]] && source "$HOME/.sdkman/bin/sdkman-init.sh"
-      '';
+          export BUN_INSTALL="$HOME/.bun"
+          export PATH="$BUN_INSTALL/bin:$PATH"
+          [ -s "$HOME/.bun/_bun" ] && source "$HOME/.bun/_bun"
+
+          export PYENV_ROOT="$HOME/.pyenv"
+          [[ -d $PYENV_ROOT/bin ]] && export PATH="$PYENV_ROOT/bin:$PATH"
+          command -v pyenv >/dev/null && eval "$(pyenv init - zsh)"
+
+          # sdkman wants to be last
+          export SDKMAN_DIR="$HOME/.sdkman"
+          [[ -s "$HOME/.sdkman/bin/sdkman-init.sh" ]] && source "$HOME/.sdkman/bin/sdkman-init.sh"
+        ''
+      ];
     };
   };
 }
