@@ -37,7 +37,8 @@ in {
         "kernel.sysrq" = 4;
         "kernel.yama.ptrace_scope" = 2;
         "net.core.bpf_jit_enable" = false;
-        "kernel.ftrace_enabled" = false;
+        # no kernel.ftrace_enabled: since 7.x writing 0 returns EOPNOTSUPP,
+        # which fails systemd-sysctl and the switch
       };
 
       blacklistedKernelModules = [
