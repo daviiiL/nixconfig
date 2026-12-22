@@ -18,7 +18,10 @@
         ./security
         ./services
       ];
-      darwin = [./hardware/darwin];
+      darwin = [
+        ./core/lix.nix
+        ./hardware/darwin
+      ];
     }
     .${
       host.kind

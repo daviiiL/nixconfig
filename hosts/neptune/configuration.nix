@@ -1,4 +1,6 @@
 {
+  localSystem.core.lix.enable = true;
+
   localSystem.darwin = {
     settings.enable = true;
     defaults.enable = true;
