@@ -2,6 +2,7 @@
   imports = [
     ./flatpak.nix
     ./gnome
+    ./gpm.nix
     ./greetd.nix
     ./input-methods.nix
     ./printing.nix

@@ -3,6 +3,7 @@
     wm = {
       hyprland.enable = true;
       niri.enable = true;
+      niri.fcitx5.enable = true;
       gnome.enable = true;
       gnome.customizations = {
         close-keybind.enable = true;

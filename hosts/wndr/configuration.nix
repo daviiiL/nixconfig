@@ -61,6 +61,7 @@ in {
     };
     services = {
       gnome.full.enable = true;
+      gpm.enable = true;
     };
   };
 }

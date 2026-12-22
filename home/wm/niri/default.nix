@@ -7,6 +7,7 @@
   cfg = config.localHome.wm.niri;
 in {
   imports = [
+    ./fcitx5.nix
     ./quickshell.nix
   ];
 
