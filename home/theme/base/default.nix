@@ -26,6 +26,9 @@ in {
         name = "Papirus-Dark";
         package = pkgs.papirus-icon-theme;
       };
+      # something writes this into gtk-3.0/settings.ini at runtime; declaring it
+      # keeps the file identical so switches don't hit a clobber error.
+      gtk3.extraConfig.gtk-application-prefer-dark-theme = 1;
     };
   };
 }

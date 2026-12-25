@@ -31,6 +31,7 @@
         claude-code.enable = true;
         opencode.enable = true;
         fastfetch.enable = true;
+        ffmpeg.enable = true;
         ripgrep.enable = true;
       };
       development = {
@@ -48,7 +49,10 @@
         vscode.enable = true;
       };
       documents.zathura.enable = true;
-      engineering.blender.enable = true;
+      engineering = {
+        bambu-studio.enable = true;
+        blender.enable = true;
+      };
       terminals = {
         alacritty.enable = true;
         ghostty.enable = true;
