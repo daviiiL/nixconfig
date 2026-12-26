@@ -33,6 +33,8 @@
         fastfetch.enable = true;
         ffmpeg.enable = true;
         ripgrep.enable = true;
+        jq.enable = true;
+        gptfdisk.enable = true;
       };
       development = {
         git.enable = true;

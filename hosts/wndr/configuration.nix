@@ -60,6 +60,7 @@ in {
       };
     };
     services = {
+      cloudflare-warp.enable = true;
       gnome.full.enable = true;
       gpm.enable = true;
       input-methods = {

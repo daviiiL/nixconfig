@@ -4,6 +4,8 @@
     ./coreutils.nix
     ./fastfetch.nix
     ./ffmpeg.nix
+    ./gptfdisk.nix
+    ./jq.nix
     ./networking.nix
     ./nix-access-tokens.nix
     ./opencode.nix
