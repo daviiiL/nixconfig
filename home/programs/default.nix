@@ -10,5 +10,6 @@
     ./documents
     ./gaming
     ./engineering
+    ./utilities
   ];
 }

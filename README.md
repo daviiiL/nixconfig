@@ -65,6 +65,10 @@ Stable channel (26.11) for all hosts, nix-darwin included. `nixpkgs-unstable` is
 followed by ags, quickshell, and qml-niri.
 `overlays/default.nix` defines all the overlays for the package exceptions. 
 
+### overlay notes
+
+- run unraid-usb-creator in shell without sudo. The wrapper will ask for user password for sudo.
+
 ## modules
 
 Each module is an `enable` toggle under `localSystem.*` (`system/`) or `localHome.*` (`home/`).
@@ -90,7 +94,7 @@ Vendor hardware goes in the host's `hardware` list in `flake/hosts.nix` as a
 
 | category | covers |
 | --- | --- |
-| programs | shell, cli, editors, terminals, browsers, development, communications, documents, gaming, engineering |
+| programs | shell, cli, editors, terminals, browsers, development, communications, documents, gaming, engineering, utilities |
 | wm | full sessions: gnome, hyprland (ags), niri (quickshell) |
 | theme | base, matugen, ghostty-mocha |
 | platform | darwin GUI app linking |

@@ -6,7 +6,7 @@ home-manager configuration, mirrors `system/`'s `localSystem.*` options pattern 
 
 - `programs/<category>/<tool>.nix` — one file per tool (or small related bundle)
   (`shell/`, `editors/`, `terminals/`, `browsers/`, `development/`, `communications/`,
-  `cli/`, `documents/`, `gaming/`, `engineering/`). Steam itself is a nixos module, so it lives in
+  `cli/`, `documents/`, `gaming/`, `engineering/`, `utilities/`). Steam itself is a nixos module, so it lives in
   `system/packages/gaming/`. Interchangeable groups get a folder:
   `development/languages/<lang>.nix`
 - `wm/` — whole desktop sessions, one toggle each: `hyprland/` (+ ags), `niri/`

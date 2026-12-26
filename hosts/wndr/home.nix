@@ -53,6 +53,7 @@
         bambu-studio.enable = true;
         blender.enable = true;
       };
+      utilities.unraid-usb-creator.enable = true;
       terminals = {
         alacritty.enable = true;
         ghostty.enable = true;

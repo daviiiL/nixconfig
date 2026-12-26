@@ -72,6 +72,51 @@ in {
       passthru = (old.passthru or {}) // {inherit sources;};
     });
 
+  # bump from https://github.com/unraid/usb-creator-next/releases (asset digest
+  # is hex sha256, convert with `nix hash to-sri sha256:<hex>`).
+  unraid-usb-creator = let
+    pname = "unraid-usb-creator";
+    version = "2.0.11.1-unraid.1";
+    src = final.fetchurl {
+      url = "https://github.com/unraid/usb-creator-next/releases/download/v${version}/Unraid_USB_Creator-v${version}-desktop-x86_64.AppImage";
+      hash = "sha256-9jiG3duFQ3H+qjDvksf/mY36qsgs1XaTvdtwSOP++cU=";
+    };
+    contents = final.appimageTools.extract {inherit pname version src;};
+    unwrapped = final.appimageTools.wrapType2 {inherit pname version src;};
+    # its own pkexec re-exec can't setuid inside bwrap, so sudo from outside;
+    # xwayland-satellite only admits the session user, hence xhost.
+    launcher = final.writeShellApplication {
+      name = pname;
+      runtimeInputs = [final.xhost];
+      text = ''
+        inner=${unwrapped}/bin/${pname}
+        if [ "$EUID" -eq 0 ]; then exec "$inner" "$@"; fi
+        xhost +SI:localuser:root >/dev/null
+        trap 'xhost -SI:localuser:root >/dev/null' EXIT
+        sudo "$inner" "$@"
+      '';
+    };
+  in
+    # no polkit agent in the session, so the launcher opens a terminal for sudo
+    final.runCommandLocal "${pname}-${version}" {
+      inherit pname version;
+      meta = {
+        description = "unraid usb flash boot drive creator";
+        homepage = "https://github.com/unraid/usb-creator-next";
+        license = final.lib.licenses.asl20;
+        platforms = ["x86_64-linux"];
+        mainProgram = pname;
+      };
+      passthru = {inherit contents unwrapped;};
+    } ''
+      install -Dm555 ${launcher}/bin/${pname} -t $out/bin
+      mkdir -p $out/share/applications
+      for f in ${contents}/usr/share/applications/*.desktop; do
+        sed '/^Exec=/a Terminal=true' "$f" > "$out/share/applications/$(basename "$f")"
+      done
+      cp -r ${contents}/usr/share/icons $out/share/icons
+    '';
+
   dart =
     if final.stdenv.hostPlatform.system == "aarch64-darwin"
     then
