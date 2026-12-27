@@ -15,12 +15,12 @@ This repo has been restructured enough times to have ancestors:
 
 | host | desc | category |
 | --- | --- | --- |
-| wndr | desktop build 015 | nixos |
-| portal | FW13 Pro | nixos |
-| invictia | XPS 15 | nixos |
-| fae | Laptop | nixos |
-| neptune | MBP | darwin |
-| mars | nix manager on arch | home |
+| wndr | desktop | nixos |
+| portal | laptop | nixos |
+| invictia | laptop | nixos |
+| fae | laptop | nixos |
+| neptune | laptop | darwin |
+| mars | home-manager only | home |
 
 ## layout
 
@@ -79,10 +79,10 @@ No presets; host files set toggles explicitly.
 | category | covers |
 | --- | --- |
 | core | boot, secure boot, locale, network, nix settings, shell, user |
-| hardware | laptop, audio, power, bluetooth, caffeinated (no sleep), graphics, intel arc, nvidia, kvm |
+| hardware | laptop, audio, power, bluetooth, sensors, caffeinated (no sleep), graphics, intel arc, nvidia, kvm |
 | packages | core, fonts, theme, microvm, docker, niri, hyprland, gaming (steam, gamemode, gamescope, ntsync) |
 | security | doas, apparmor, firewall, dma protection |
-| services | gnome, printing, greetd, flatpak, input methods, webcam |
+| services | gnome, printing, greetd, flatpak, fwupd, input methods, webcam |
 | darwin | settings, defaults, security, packages, homebrew (lives in `system/hardware/darwin/`) |
 | disko | declarative disk layout for fresh installs (luks2 + btrfs) |
 | cachix | binary caches |

@@ -7,14 +7,14 @@ sets the hostname and system stateVersion from it, so host files don't.
 `systemStateVersion` is only for darwin hosts (nix-darwin's integer counter);
 nixos hosts use `stateVersion`.
 
-| Host                | dir      | kind   |
-| ------------------- | -------- | ------ |
-| desktop build 015   | wndr     | nixos  |
-| FW13 Pro            | portal   | nixos  |
-| XPS 15              | invictia | nixos  |
-| Laptop              | fae      | nixos  |
-| MBP                 | neptune  | darwin |
-| nix manager on arch | mars     | home   |
+| host    | dir      | kind   |
+| ------- | -------- | ------ |
+| desktop | wndr     | nixos  |
+| laptop  | portal   | nixos  |
+| laptop  | invictia | nixos  |
+| laptop  | fae      | nixos  |
+| laptop  | neptune  | darwin |
+| home-manager only | mars | home |
 
 ## file structure
 

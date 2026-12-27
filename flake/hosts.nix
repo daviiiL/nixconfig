@@ -25,7 +25,7 @@
       hardware = ["dell-xps-15-9530-nvidia"];
     };
     fae = {
-      user = "chronos";
+      user = "mobius";
       system = "x86_64-linux";
       kind = "nixos";
     };

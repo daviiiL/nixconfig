@@ -5,7 +5,7 @@
   ...
 }: let
   unstable = import inputs.nixpkgs-unstable.outPath {
-    system = host.system;
+    inherit (host) system;
     config.allowUnfree = true;
   };
 

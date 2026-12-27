@@ -10,5 +10,6 @@
     ./peripherals
     ./nvidia.nix
     ./power.nix
+    ./sensors.nix
   ];
 }

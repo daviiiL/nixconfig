@@ -56,7 +56,10 @@
         bambu-studio.enable = true;
         blender.enable = true;
       };
-      utilities.unraid-usb-creator.enable = true;
+      utilities = {
+        unraid-usb-creator.enable = true;
+        ventoy.enable = true;
+      };
       terminals = {
         alacritty.enable = true;
         ghostty.enable = true;

@@ -2,6 +2,7 @@
   imports = [
     ./cloudflare-warp.nix
     ./flatpak.nix
+    ./fwupd.nix
     ./gnome
     ./gpm.nix
     ./greetd.nix

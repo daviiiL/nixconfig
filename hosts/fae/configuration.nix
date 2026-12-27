@@ -3,11 +3,16 @@
     cachix.enable = true;
     core = {
       boot.enable = true;
+      boot.secureBoot = true;
       locale.enable = true;
       network.enable = true;
       settings.enable = true;
       shell.enable = true;
       user.enable = true;
+    };
+    disko = {
+      enable = true;
+      device = "/dev/disk/by-id/nvme-eui.002538f951caa643";
     };
     packages = {
       core.enable = true;
@@ -21,11 +26,13 @@
       apparmor = true;
       firewall = true;
     };
+    security.dmaProtection.enable = false;
     hardware = {
       laptop.enable = true;
       audio.enable = true;
       power.enable = true;
       bluetooth.enable = true;
+      sensors.enable = true;
       intel-arc = {
         enable = true;
         compute.enable = true;
@@ -33,12 +40,9 @@
       };
     };
     services = {
+      fwupd.enable = true;
       gnome.full.enable = true;
       printing.enable = true;
     };
   };
-
-  # swap is a second luks device. systemd-cryptsetup's default password-cache
-  # retries the root passphrase on it, so one prompt unlocks both
-  boot.initrd.luks.devices."luks-80f98bd2-cded-407a-a0fc-9bfbce219dfd".device = "/dev/disk/by-uuid/80f98bd2-cded-407a-a0fc-9bfbce219dfd";
 }
