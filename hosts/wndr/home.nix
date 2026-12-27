@@ -35,6 +35,7 @@
         ripgrep.enable = true;
         jq.enable = true;
         gptfdisk.enable = true;
+        traceroute.enable = true;
       };
       development = {
         git.enable = true;

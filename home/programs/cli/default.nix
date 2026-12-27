@@ -10,5 +10,6 @@
     ./nix-access-tokens.nix
     ./opencode.nix
     ./ripgrep.nix
+    ./traceroute.nix
   ];
 }
