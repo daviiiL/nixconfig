@@ -40,6 +40,7 @@
       };
     };
     services = {
+      cloudflare-warp.enable = true;
       fwupd.enable = true;
       gnome.full.enable = true;
       printing.enable = true;
