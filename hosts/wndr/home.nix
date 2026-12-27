@@ -41,7 +41,6 @@
         git.enable = true;
         gnupg.enable = true;
         direnv.enable = true;
-        devenv.enable = true;
         languages = {
           php.enable = true;
           python.enable = true;

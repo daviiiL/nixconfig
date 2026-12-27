@@ -29,7 +29,6 @@
         gnupg.enable = true;
         direnv.enable = true;
         android.enable = true;
-        devenv.enable = true;
         languages.php.enable = true;
       };
       editors = {

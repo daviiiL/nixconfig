@@ -24,7 +24,6 @@
       development = {
         gnupg.enable = true;
         direnv.enable = true;
-        devenv.enable = true;
         languages.php.enable = true;
       };
       editors = {

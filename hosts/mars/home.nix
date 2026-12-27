@@ -12,7 +12,6 @@
         fastfetch.enable = true;
       };
       development = {
-        devenv.enable = true;
         languages.php.enable = true;
       };
       editors = {

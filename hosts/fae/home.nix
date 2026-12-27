@@ -37,7 +37,6 @@
         git.enable = true;
         gnupg.enable = true;
         direnv.enable = true;
-        devenv.enable = true;
         languages = {
           nix.enable = true;
           node.enable = true;

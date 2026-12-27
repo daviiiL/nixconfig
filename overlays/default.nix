@@ -5,28 +5,126 @@
     config.allowUnfree = true;
   };
 in {
-  inherit (unstable) claude-code devenv vscode gh;
+  inherit (unstable) devenv vscode gh;
   inherit (unstable) btop fzf zathura hyprlock;
   inherit (unstable) awww;
 
-  # opencode: unstable lags upstream releases; bump version + src hash, then
-  # build once with lib.fakeHash for bunDeps to get its new hash.
-  opencode = unstable.opencode.overrideAttrs (finalAttrs: old: {
-    version = "2.6.6";
-    src = final.fetchFromGitHub {
-      owner = "anomalyco";
-      repo = "opencode";
-      tag = "v${finalAttrs.version}";
-      hash = "sha256-auOGbFQFl1APLnj6zF1GBdrsuwi7ee1/k46HgS/+O/4=";
+  # bump: version from https://downloads.claude.ai/claude-code-releases/latest,
+  # hashes are the per-platform checksums in <version>/manifest.zst.json
+  # (`nix hash to-sri sha256:<hex>`).
+  claude-code = let
+    version = "2.1.358";
+    platforms = {
+      x86_64-linux = {
+        key = "linux-x64";
+        hash = "sha256-tse7LR9OAnkI0m2ZVIY2jE4os5Sp8lNNPa37wWYLNhI=";
+      };
+      aarch64-darwin = {
+        key = "darwin-arm64";
+        hash = "sha256-ENcB1xyPGQWudOWc5h9yaiouco9HWcDT2OcA4V6m2Bc=";
+      };
     };
-    bunDeps = old.bunDeps.overrideAttrs {
-      inherit (finalAttrs) version src;
-      outputHash = "sha256-7kLQ0Jzj/itC3SIMnw899GAYEfnXFN37RNgq3cadj7g=";
+    platform = platforms.${final.stdenv.hostPlatform.system};
+    inherit (final) lib stdenvNoCC;
+  in
+    stdenvNoCC.mkDerivation {
+      pname = "claude-code";
+      inherit version;
+      src = final.fetchurl {
+        url = "https://downloads.claude.ai/claude-code-releases/${version}/${platform.key}/claude.zst";
+        inherit (platform) hash;
+      };
+      dontUnpack = true;
+      dontBuild = true;
+      # stripping drops the appended bun payload, leaving a bare bun runtime
+      dontStrip = true;
+      nativeBuildInputs =
+        [final.makeShellWrapper final.zstd]
+        ++ lib.optionals stdenvNoCC.hostPlatform.isElf [final.autoPatchelfHook];
+      installPhase = ''
+        runHook preInstall
+        mkdir -p $out/bin
+        unzstd -q $src -o $out/bin/claude
+        chmod 755 $out/bin/claude
+        wrapProgram $out/bin/claude \
+          --set DISABLE_AUTOUPDATER 1 \
+          --set DISABLE_INSTALLATION_CHECKS 1 \
+          --set USE_BUILTIN_RIPGREP 0 \
+          --set-default CLAUDE_CODE_CERT_STORE system \
+          ${lib.optionalString stdenvNoCC.hostPlatform.isLinux "--prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath [final.alsa-lib]}"} \
+          --prefix PATH : ${lib.makeBinPath ([final.procps final.ripgrep] ++ lib.optionals stdenvNoCC.hostPlatform.isLinux [final.bubblewrap final.socat])}
+        runHook postInstall
+      '';
+      meta = {
+        description = "agentic coding tool for the terminal";
+        homepage = "https://github.com/anthropics/claude-code";
+        license = lib.licenses.unfree;
+        sourceProvenance = [lib.sourceTypes.binaryNativeCode];
+        platforms = builtins.attrNames platforms;
+        mainProgram = "claude";
+      };
     };
-    # 2.6 embeds a rune web bundle built with pwsh; skip it (tui only, no `opencode web` ui)
-    buildPhase =
-      builtins.replaceStrings ["--skip-ripgrep"] ["--skip-ripgrep --skip-web-ui"] old.buildPhase;
-  });
+
+  # bump from https://github.com/anomalyco/opencode/releases (asset digest is
+  # hex sha256, convert with `nix hash to-sri sha256:<hex>`).
+  opencode = let
+    version = "2.6.7";
+    platforms = {
+      x86_64-linux = {
+        asset = "opencode-linux-x64.tar.gz";
+        hash = "sha256-Uoyo8x4SYKwS46GJgidjf+xSVP0ChvC1bb50C4uochc=";
+      };
+      aarch64-darwin = {
+        asset = "opencode-darwin-arm64.zip";
+        hash = "sha256-2eM9yGEXhPmL/fKQpD+jzQjGw9qB4kG+pYP+CccozlE=";
+      };
+    };
+    platform = platforms.${final.stdenv.hostPlatform.system};
+    inherit (final) lib stdenvNoCC;
+    inherit (stdenvNoCC.hostPlatform) isLinux isDarwin isElf;
+  in
+    stdenvNoCC.mkDerivation {
+      pname = "opencode";
+      inherit version;
+      src = final.fetchurl {
+        url = "https://github.com/anomalyco/opencode/releases/download/v${version}/${platform.asset}";
+        inherit (platform) hash;
+      };
+      sourceRoot = ".";
+      dontBuild = true;
+      # stripping drops the appended bun payload, leaving a bare bun runtime
+      dontStrip = true;
+      nativeBuildInputs =
+        [final.makeShellWrapper final.installShellFiles]
+        ++ lib.optionals isDarwin [final.unzip]
+        ++ lib.optionals isElf [final.autoPatchelfHook];
+      buildInputs = lib.optionals isLinux [final.stdenv.cc.cc.lib];
+      installPhase = ''
+        runHook preInstall
+        install -Dm755 opencode $out/bin/opencode
+        # patch now, the hook only runs in fixup and completions need a runnable binary
+        ${lib.optionalString isElf "autoPatchelf $out/bin"}
+        wrapProgram $out/bin/opencode \
+          --set OPENCODE_DISABLE_AUTOUPDATE true \
+          --suffix PATH : ${lib.makeBinPath ([final.ripgrep] ++ lib.optionals isDarwin [final.sysctl])} \
+          ${lib.optionalString isLinux "--prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath (with final; [stdenv.cc.cc wayland alsa-lib libpulseaudio libxcb])}"}
+        runHook postInstall
+      '';
+      postInstall = lib.optionalString (stdenvNoCC.buildPlatform.canExecute stdenvNoCC.hostPlatform) ''
+        export HOME=$(mktemp -d) TMPDIR=$(mktemp -d)
+        installShellCompletion --cmd opencode \
+          --bash <($out/bin/opencode --completions bash) \
+          --zsh <($out/bin/opencode --completions zsh)
+      '';
+      meta = {
+        description = "ai coding agent for the terminal";
+        homepage = "https://github.com/anomalyco/opencode";
+        license = lib.licenses.mit;
+        sourceProvenance = [lib.sourceTypes.binaryNativeCode];
+        platforms = builtins.attrNames platforms;
+        mainProgram = "opencode";
+      };
+    };
 
   gnomeExtensions =
     prev.gnomeExtensions
