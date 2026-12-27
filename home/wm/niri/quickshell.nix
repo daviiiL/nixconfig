@@ -41,6 +41,7 @@ in {
       kdePackages.qtdeclarative
       kdePackages.qtsvg
       kdePackages.qtimageformats
+      kdePackages.syntax-highlighting
       material-symbols
       xdg-desktop-portal
       jetbrains-mono
