@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+# Server-side hook. Install into the bare repo's hooks/ dir together with check-range.
+# GitHub.com does not run pre-receive hooks; it only applies to self-hosted remotes.
+set -euo pipefail
+
+here=$(dirname "$(readlink -f "$0")")
+zero=0000000000000000000000000000000000000000
+status=0
+
+while read -r old new ref; do
+  [[ $new == "$zero" ]] && continue
+  echo "pre-receive: checking $ref" >&2
+  "$here/check-range" "$old" "$new" || status=1
+done
+
+((status)) && echo "pre-receive: push rejected." >&2
+exit "$status"

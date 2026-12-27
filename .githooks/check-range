@@ -1,0 +1,52 @@
+#!/usr/bin/env bash
+# Usage: check-range <old-sha> <new-sha>
+# Checks files changed between two commits, reading blobs from git so it also works in bare repos.
+set -euo pipefail
+
+old=$1
+new=$2
+zero=0000000000000000000000000000000000000000
+
+if [[ $old == "$zero" ]] || ! git cat-file -e "$old^{commit}" 2>/dev/null; then
+  mapfile -t files < <(git ls-tree -r --name-only "$new")
+else
+  mapfile -t files < <(git diff --name-only --diff-filter=ACMR "$old" "$new")
+fi
+
+have_alejandra=0
+have_shellcheck=0
+command -v alejandra >/dev/null && have_alejandra=1
+command -v shellcheck >/dev/null && have_shellcheck=1
+
+failed=0
+fail() {
+  echo "  ✗ $1" >&2
+  failed=1
+}
+
+for f in "${files[@]}"; do
+  case $f in
+    *.nix)
+      if ((have_alejandra)) && ! git show "$new:$f" | alejandra --check -q - >/dev/null 2>&1; then
+        fail "$f is not alejandra-formatted (run: alejandra $f)"
+      fi
+      ;;
+    *.sh)
+      if ! git show "$new:$f" | bash -n 2>/dev/null; then
+        fail "$f has bash syntax errors"
+      elif ((have_shellcheck)) && ! git show "$new:$f" | shellcheck -s bash - >&2; then
+        fail "$f has shellcheck warnings"
+      fi
+      ;;
+  esac
+
+  if git show "$new:$f" | grep -qE '^(<<<<<<<|>>>>>>>)( |$)'; then
+    fail "$f contains merge conflict markers"
+  fi
+done
+
+has_ext() { printf '%s\n' "${files[@]}" | grep -q "\.$1\$"; }
+((have_alejandra)) || ! has_ext nix || echo "  ! alejandra not found, skipped Nix format check" >&2
+((have_shellcheck)) || ! has_ext sh || echo "  ! shellcheck not found, skipped shellcheck" >&2
+
+exit "$failed"
