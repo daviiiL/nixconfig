@@ -1,0 +1,10 @@
+layout {
+    default-column-width {
+        proportion 0.25
+    }
+}
+
+binds {
+    Mod+Minus { switch-preset-column-width-back; }
+    Mod+Equal { switch-preset-column-width; }
+}

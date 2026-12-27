@@ -1,0 +1,16 @@
+input {
+    focus-follows-mouse
+    keyboard {
+        xkb {
+        }
+        numlock
+    }
+    touchpad {
+        tap
+        dwt
+        dwtp
+        drag true
+        natural-scroll
+        accel-profile "adaptive"
+    }
+}

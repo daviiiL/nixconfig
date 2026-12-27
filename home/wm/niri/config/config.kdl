@@ -1,0 +1,17 @@
+include "./configs/env.kdl"
+include "./configs/input.kdl"
+include "./configs/keybinds.kdl"
+include "./configs/windowrule.kdl"
+include "./configs/animations.kdl"
+include "./configs/autostart.kdl"
+include "./configs/layout.kdl"
+include "./variant.kdl"
+
+// xwayland support
+environment {
+    DISPLAY ":0"
+    QS_ICON_THEME "Adwaita"
+}
+spawn-at-startup "xwayland-satellite"
+
+screenshot-path "~/Pictures/Screenshots/Screenshot from %Y-%m-%d %H-%M-%S.png"

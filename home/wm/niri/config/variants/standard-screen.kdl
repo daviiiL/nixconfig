@@ -1,0 +1,10 @@
+layout {
+    default-column-width {
+        proportion 0.5
+    }
+}
+
+binds {
+    Mod+Minus { set-column-width "-10%"; }
+    Mod+Equal { set-column-width "+10%"; }
+}
