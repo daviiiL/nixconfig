@@ -9,8 +9,12 @@
   python = config.localHome.programs.development.languages.python;
   # scripts/fcitx-watch.py
   pythonDeps = ps: [ps.dbus-python ps.pygobject3];
+  system = pkgs.stdenv.hostPlatform.system;
+  qtPkgs = inputs.qml-niri.inputs.nixpkgs.legacyPackages.${system};
   # qml-niri's build ships the niri qml plugin
-  quickshellPkg = inputs.qml-niri.packages.${pkgs.stdenv.hostPlatform.system}.quickshell;
+  quickshellPkg = inputs.qml-niri.packages.${system}.quickshell.overrideAttrs (prev: {
+    buildInputs = prev.buildInputs ++ [qtPkgs.kdePackages.syntax-highlighting];
+  });
 in {
   config = lib.mkIf cfg.enable {
     localHome.programs.terminals.ghostty.enable = lib.mkDefault true;
@@ -41,7 +45,6 @@ in {
       kdePackages.qtdeclarative
       kdePackages.qtsvg
       kdePackages.qtimageformats
-      kdePackages.syntax-highlighting
       material-symbols
       xdg-desktop-portal
       jetbrains-mono
