@@ -359,13 +359,24 @@ apply_user_password() {
   shred -u "$STATE/userpw-hash" 2>/dev/null || rm -f "$STATE/userpw-hash"
 }
 
+# disko skips mkfs when blkid already sees a filesystem, and a new partition
+# that lands on an old one's offset inherits its signature (a windows esp at
+# 1MiB did this on fae: /boot never got formatted). discard the whole disk
+# between destroy and format so nothing stale survives.
+run_disko() {
+  local disko=(nix run -L github:nix-community/disko/latest --)
+  "${disko[@]}" --mode destroy --yes-wipe-all-disks --flake ".#$HOST" || return
+  blkdiscard -f "$(readlink -f "$(dev)")" || echo "blkdiscard failed, continuing" >&2
+  udevadm settle
+  "${disko[@]}" --mode format,mount --flake ".#$HOST"
+}
+
 run() {
   echo $$ >"$STATE/runner.pid"
   cd "$REPO" || exit 1
   local x=()
   [[ -n ${DRY:-} ]] && x=(fake)
-  step disko "${x[@]}" nix run -L github:nix-community/disko/latest -- \
-    --mode destroy,format,mount --yes-wipe-all-disks --flake ".#$HOST"
+  step disko "${x[@]}" run_disko
   [[ -n ${DRY:-} ]] || shred -u "$PWFILE" 2>/dev/null || rm -f "$PWFILE"
   step install "${x[@]}" nixos-install -v --flake ".#$HOST" --no-root-passwd
   if [[ $(q .hasPassword) == true || ! -f $STATE/userpw-hash ]]; then
