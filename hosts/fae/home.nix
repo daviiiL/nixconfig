@@ -15,6 +15,7 @@
     };
     theme = {
       base.enable = true;
+      ghostty-mocha.enable = true;
     };
     programs = {
       shell = {
