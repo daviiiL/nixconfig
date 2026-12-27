@@ -359,13 +359,11 @@ apply_user_password() {
   shred -u "$STATE/userpw-hash" 2>/dev/null || rm -f "$STATE/userpw-hash"
 }
 
-# disko skips mkfs when blkid already sees a filesystem, and a new partition
-# that lands on an old one's offset inherits its signature (a windows esp at
-# 1MiB did this on fae: /boot never got formatted). discard the whole disk
-# between destroy and format so nothing stale survives.
 run_disko() {
-  local disko=(nix run -L github:nix-community/disko/latest --)
-  "${disko[@]}" --mode destroy --yes-wipe-all-disks --flake ".#$HOST" || return
+  local disko=(nix run -L github:nix-community/disko/latest --) destroy
+  destroy=$("${disko[@]}" --mode destroy --dry-run --flake ".#$HOST" | tail -n1)
+  [[ -x $destroy ]] || { echo "no disko-destroy script: '$destroy'" >&2; return 1; }
+  "$destroy" --yes-wipe-all-disks || return
   blkdiscard -f "$(readlink -f "$(dev)")" || echo "blkdiscard failed, continuing" >&2
   udevadm settle
   "${disko[@]}" --mode format,mount --flake ".#$HOST"
