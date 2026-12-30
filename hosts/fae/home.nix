@@ -11,7 +11,10 @@
         terminal-keybind.enable = true;
         defaultWallpaper.enable = true;
       };
-      niri.enable = true;
+      niri = {
+        enable = true;
+        live.enable = true;
+      };
     };
     theme = {
       base.enable = true;

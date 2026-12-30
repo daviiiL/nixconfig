@@ -2,6 +2,10 @@
   localHome = {
     wm = {
       hyprland.enable = true;
+      niri = {
+        enable = true;
+        live.enable = true;
+      };
       gnome.enable = true;
       gnome.customizations = {
         close-keybind.enable = true;

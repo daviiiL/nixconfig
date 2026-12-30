@@ -13,7 +13,21 @@
   qtPkgs = inputs.qml-niri.inputs.nixpkgs.legacyPackages.${system};
   # qml-niri's build ships the niri qml plugin
   quickshellPkg = inputs.qml-niri.packages.${system}.quickshell.overrideAttrs (prev: {
-    buildInputs = prev.buildInputs ++ [qtPkgs.kdePackages.syntax-highlighting];
+    buildInputs =
+      prev.buildInputs
+      ++ (with qtPkgs.kdePackages; [
+        syntax-highlighting
+        qt5compat
+        qtimageformats
+      ]);
+    qtWrapperArgs =
+      (prev.qtWrapperArgs or [])
+      ++ [
+        "--unset"
+        "QML_IMPORT_PATH"
+        "--unset"
+        "QML2_IMPORT_PATH"
+      ];
   });
 in {
   config = lib.mkIf cfg.enable {
