@@ -70,6 +70,7 @@
       browsers = {
         firefox.enable = true;
         chromium.enable = true;
+        google-chrome.enable = true;
       };
       communications.vesktop.enable = true;
     };

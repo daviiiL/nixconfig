@@ -10,17 +10,18 @@
 in {
   options.localSystem.packages.docker = {
     enable = lib.mkEnableOption "Docker daemon and compose2nix";
-    rootless = lib.mkEnableOption "rootless Docker";
+    rootless = lib.mkEnableOption "rootless Docker instead of the root daemon";
   };
 
   config = lib.mkIf cfg.enable {
     virtualisation.docker = {
-      enable = true;
-      # pinned to 29 for security fixes
+      enable = !cfg.rootless;
       package = pkgs.docker_29;
       rootless = lib.mkIf cfg.rootless {
         enable = true;
+        package = pkgs.docker_29;
         setSocketVariable = true;
+        daemon.settings.dns = ["10.0.2.3"];
       };
     };
 
@@ -28,6 +29,6 @@ in {
       inputs.compose2nix.packages.${pkgs.stdenv.hostPlatform.system}.default
     ];
 
-    users.users.${host.user}.extraGroups = ["docker"];
+    users.users.${host.user}.extraGroups = lib.optional (!cfg.rootless) "docker";
   };
 }

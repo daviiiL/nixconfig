@@ -36,6 +36,10 @@ in {
       core.enable = true;
       fonts.enable = true;
       microvm.enable = true;
+      docker = {
+        enable = true;
+        rootless = true;
+      };
       niri.enable = true;
     };
     security.linux = {
